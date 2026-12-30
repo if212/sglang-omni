@@ -95,7 +95,9 @@ func TestSettingsSearchModelRowsCollectedOnce(t *testing.T) {
 		count string
 	}{
 		{"Qwen3-ASR 1.7B (8bit)", "Qwen3-ASR 1.7B (8bit)", "2 matches"},
-		{"Qwen3-ASR", "Qwen3-ASR 0.6B (4bit)", "6 matches"},
+		// Its three models and the setting that keeps them in memory, once on
+		// this page and once in the results from the LLM page.
+		{"Qwen3-ASR", "Qwen3-ASR 0.6B (4bit)", "8 matches"},
 	} {
 		a.settingsForm.search = test.query
 		frames(tt)
